@@ -12,10 +12,10 @@ configuration, Git hooks, and provider credentials.
 
 ## Docker agent sandboxes
 
-`docker/` is for Docker's own agent-sandboxing capabilities and workflows.
-This is separate from using Docker as an OpenShell compute runtime or building
-an OCI image for an OpenShell sandbox. Those OpenShell-specific uses belong in
-`openshell/`, not here.
+`docker/` contains experiments with Docker's agent sandboxing capabilities.
+Topics include isolated execution environments, filesystem and network
+boundaries, resource controls, and workflows for running AI coding agents
+securely inside containers.
 
 ## Omnigent
 

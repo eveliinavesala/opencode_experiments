@@ -24,9 +24,12 @@ When creating Git commits:
    commit to it. Record the attempt as unsuccessful instead.
 
 5. When amending a commit, preserve its existing attribution. Add the current
-   model only if it materially changed the committed content; git commit message-only
-   amendments add no attribution. Repeated amendments must not duplicate an
-   existing model trailer.
+   model only if it materially changed the committed file contents. Editing
+   only the Git commit message, including through `git commit -m` or
+   `git commit --amend`, adds no attribution. Comments, documentation, and
+   other natural-language text added to a committed file count as content
+   contributions. Repeated amendments must not duplicate an existing model
+   trailer.
 
 6. Never guess or invent a provider or model identifier. If the hook cannot
    determine the model, leave the attribution absent and report the problem

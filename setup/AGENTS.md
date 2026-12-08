@@ -24,7 +24,7 @@ When creating Git commits:
    commit to it. Record the attempt as unsuccessful instead.
 
 5. When amending a commit, preserve its existing attribution. Add the current
-   model only if it materially changed the committed content; message-only
+   model only if it materially changed the committed content; git commit message-only
    amendments add no attribution. Repeated amendments must not duplicate an
    existing model trailer.
 
@@ -38,6 +38,4 @@ When creating Git commits:
    commit messages, trailers, branches, or other attribution output. Only
    the provider and model identifiers belong in attribution.
 
-9. After committing, verify the trailer with `git log -1 --format=full`.
-   If attribution is missing or incorrect, report it rather than silently
-   amending published history.
+9. Do not silently amend published history. Always report to the user what was amended why.

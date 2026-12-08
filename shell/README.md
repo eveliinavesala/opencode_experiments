@@ -17,6 +17,13 @@ This is separate from using Docker as an OpenShell compute runtime or building
 an OCI image for an OpenShell sandbox. Those OpenShell-specific uses belong in
 `openshell/`, not here.
 
-Both approaches are explored as learning exercises. Examples may be incomplete
+## Omnigent
+
+`omnigent/` contains experiments with Omnigent, a common layer over Claude
+Code, Codex, Pi, and custom agents. It explores swapping or combining agent
+harnesses without rewriting them, applying policies and sandboxing, and
+collaborating in real time on the same live session from different devices.
+
+All approaches are explored as learning exercises. Examples may be incomplete
 or contain errors and should be reviewed before use in sensitive or production
 environments.

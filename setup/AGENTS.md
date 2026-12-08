@@ -1,3 +1,15 @@
+## Priority: dedicated Git branches
+
+When using Git, always create a dedicated branch for each feature or coherent
+task. Do not commit directly to `main`. Use a short, lowercase,
+hyphen-separated description with a common category prefix, for example:
+
+- `feat/add-commit-attribution`
+- `fix/duplicate-attribution-trailers`
+- `docs/attribution-guide`
+- `test/model-switch-attribution`
+- `chore/update-git-hooks`
+
 ## Git commit attribution
 
 When creating Git commits:

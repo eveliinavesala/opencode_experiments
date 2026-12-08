@@ -64,25 +64,15 @@ adds the model only when that exact line is absent.
 
 ## GitHub squash merges
 
-GitHub's default squash message concatenates commit subjects and bodies. This
-can leave model trailers scattered between bullet points, with another trailer
-at the end. Before merging, replace that generated text with a concise summary
-and one contiguous trailer block at the very end:
+We keep GitHub's default squash behavior rather than spending effort rewriting
+its generated message. GitHub concatenates commit subjects and bodies, so model
+trailers may be repeated or scattered between bullet points, with another
+trailer at the end. This also happens when every commit uses the same model;
+the identical trailer may simply appear once per commit.
 
-```text
-Add hello world examples
-
-Add programs in JavaScript, Python, Bash, Ruby, and Go.
-
-Co-authored-by: ollama-cloud/kimi-k3.1-pro <opencode-agent[bot]@users.noreply.github.com>
-Co-authored-by: ollama-cloud/glm-5.3 <opencode-agent[bot]@users.noreply.github.com>
-Co-authored-by: ollama-cloud/nemotron-3-super <opencode-agent[bot]@users.noreply.github.com>
-Co-authored-by: ollama-cloud/glm-5.4 <opencode-agent[bot]@users.noreply.github.com>
-Co-authored-by: ollama-cloud/deepseek-v4-pro <opencode-agent[bot]@users.noreply.github.com>
-```
-
-GitHub may visually group entries that share the same bot email, but the
-individual model names remain in the commit message.
+The attribution remains visible in the commit text even when it is not a
+single contiguous trailer block. GitHub may visually group entries that share
+the same bot email, but the individual model names remain in the message.
 
 ## Current limitations
 

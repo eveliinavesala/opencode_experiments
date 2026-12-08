@@ -21,7 +21,7 @@ preserve commit formatting. It skips manual commits outside OpenCode, missing
 model information, and exact duplicate trailers. Different models may use the
 same `Co-authored-by` key and are recorded on separate lines.
 
-See [setup/README.md](setup/README.md) for installation and design rationale.
+See [setup/README.md](../setup/README.md) for installation and design rationale.
 
 ## Attribution rules
 

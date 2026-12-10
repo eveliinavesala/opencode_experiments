@@ -50,9 +50,16 @@ Each agent also has:
 - An explicit stop condition and instructions not to repeat unchanged work.
 - Permission to report a blocker and stop instead of retrying indefinitely.
 - No permission to launch nested subagents.
+- Every subagent denies force-push commands, file/directory removal through
+  `rm`, and permission changes through `chmod`.
+- The main `build` agent also denies `rm` commands.
 - Narrow role permissions: exploration, research, and review cannot edit or use
   the shell; the tester cannot edit; the coder cannot perform Git branch,
   commit, or push operations.
+
+OpenCode matches shell permissions against raw command text. These rules are
+workflow guardrails, not a security boundary; a policy-enforced sandbox such as
+OpenShell is needed for stronger isolation.
 
 The parent remains responsible for choosing the correct role, reviewing output,
 and making Git commits. A step limit contains cost and looping but cannot

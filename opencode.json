@@ -3,6 +3,13 @@
   "model": "ollama-cloud/kimi-k3.1-pro",
   "default_agent": "build",
   "agents": {
+    "build": {
+      "permissions": [
+        { "action": "shell", "resource": "rm", "effect": "deny" },
+        { "action": "shell", "resource": "*rm *", "effect": "deny" },
+        { "action": "shell", "resource": "* rm", "effect": "deny" }
+      ]
+    },
     "explore": {
       "description": "Fast, read-only codebase exploration and concise file finding.",
       "mode": "subagent",
@@ -12,7 +19,14 @@
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
-        { "action": "subagent", "resource": "*", "effect": "deny" }
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*force*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*-f*", "effect": "deny" },
+        { "action": "shell", "resource": "rm", "effect": "deny" },
+        { "action": "shell", "resource": "*rm *", "effect": "deny" },
+        { "action": "shell", "resource": "* rm", "effect": "deny" },
+        { "action": "shell", "resource": "chmod", "effect": "deny" },
+        { "action": "shell", "resource": "*chmod *", "effect": "deny" }
       ]
     },
     "general": {
@@ -24,7 +38,14 @@
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
-        { "action": "subagent", "resource": "*", "effect": "deny" }
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*force*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*-f*", "effect": "deny" },
+        { "action": "shell", "resource": "rm", "effect": "deny" },
+        { "action": "shell", "resource": "*rm *", "effect": "deny" },
+        { "action": "shell", "resource": "* rm", "effect": "deny" },
+        { "action": "shell", "resource": "chmod", "effect": "deny" },
+        { "action": "shell", "resource": "*chmod *", "effect": "deny" }
       ]
     },
     "researcher": {
@@ -36,7 +57,14 @@
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
-        { "action": "subagent", "resource": "*", "effect": "deny" }
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*force*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*-f*", "effect": "deny" },
+        { "action": "shell", "resource": "rm", "effect": "deny" },
+        { "action": "shell", "resource": "*rm *", "effect": "deny" },
+        { "action": "shell", "resource": "* rm", "effect": "deny" },
+        { "action": "shell", "resource": "chmod", "effect": "deny" },
+        { "action": "shell", "resource": "*chmod *", "effect": "deny" }
       ]
     },
     "reviewer": {
@@ -48,7 +76,14 @@
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
-        { "action": "subagent", "resource": "*", "effect": "deny" }
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*force*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*-f*", "effect": "deny" },
+        { "action": "shell", "resource": "rm", "effect": "deny" },
+        { "action": "shell", "resource": "*rm *", "effect": "deny" },
+        { "action": "shell", "resource": "* rm", "effect": "deny" },
+        { "action": "shell", "resource": "chmod", "effect": "deny" },
+        { "action": "shell", "resource": "*chmod *", "effect": "deny" }
       ]
     },
     "tester": {
@@ -59,7 +94,14 @@
       "system": "Run only the tests or checks needed for the delegated task. Do not edit files. Report commands, outcomes, and relevant failures concisely. Do not rerun a passing or identically failing command without a new reason. If blocked, report the blocker and stop.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "subagent", "resource": "*", "effect": "deny" }
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*force*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*-f*", "effect": "deny" },
+        { "action": "shell", "resource": "rm", "effect": "deny" },
+        { "action": "shell", "resource": "*rm *", "effect": "deny" },
+        { "action": "shell", "resource": "* rm", "effect": "deny" },
+        { "action": "shell", "resource": "chmod", "effect": "deny" },
+        { "action": "shell", "resource": "*chmod *", "effect": "deny" }
       ]
     },
     "coder": {
@@ -70,6 +112,13 @@
       "system": "Implement only the delegated, well-scoped change. Prefer the smallest correct edit and follow existing project patterns. Do not create branches, commit, or push. Run focused checks when useful, but do not repeat unchanged work. Stop when the change and checks are complete; if blocked, report the blocker and stop.",
       "permissions": [
         { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*force*", "effect": "deny" },
+        { "action": "shell", "resource": "git push*-f*", "effect": "deny" },
+        { "action": "shell", "resource": "rm", "effect": "deny" },
+        { "action": "shell", "resource": "*rm *", "effect": "deny" },
+        { "action": "shell", "resource": "* rm", "effect": "deny" },
+        { "action": "shell", "resource": "chmod", "effect": "deny" },
+        { "action": "shell", "resource": "*chmod *", "effect": "deny" },
         { "action": "shell", "resource": "git push *", "effect": "deny" },
         { "action": "shell", "resource": "git commit *", "effect": "deny" },
         { "action": "shell", "resource": "git switch *", "effect": "deny" },

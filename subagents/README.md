@@ -15,6 +15,7 @@ and Ollama pricing page. Pricing and availability can change.
 | `explore` | `gemma4:31b` | Efficient codebase search, file finding, concise summaries | $0.14 | $0.05 | $0.40 | 256K | 6 |
 | `general` | `mimo-v2.6-flash` | Documentation research, general agents, visual context | $0.14 | $0.0028 | $0.28 | 1M | 8 |
 | `researcher` | `deepseek-v4.1-flash:1017#low` | Technical research, comparisons, and source-backed findings | $0.15 | $0.003 | $0.60 | 1M | 8 |
+| `architect` | `muse-spark-open#medium` | System design, complex trade-offs, implementation architecture | $1.25 | $0.15 | $4.25 | 1M | 12 |
 | `reviewer` | `nemotron-3-super` | Reasoning-heavy but read-only code review | $0.015 | $0.015 | $0.60 | 256K | 6 |
 | `tester` | `gpt-oss:20b#low` | Low-latency test execution and failure reporting | $0.07 | $0.035 | $0.30 | 128K | 8 |
 | `coder` | `glm-5.3-flash#low` | Small, focused agentic coding changes | $0.15 | $0.03 | $0.50 | 1M | 10 |
@@ -33,6 +34,10 @@ input; the `tester` uses GPT-OSS with low reasoning effort.
 - **DeepSeek V4.1 Flash 1017** provides a dedicated research-assistant role
   with a 1M context, tool and visual-input support, and configurable reasoning.
   The `low` variant and eight-step limit keep investigations bounded.
+- **Muse Spark Open** targets long-horizon tasks, complex software engineering,
+  and multi-step reasoning. As `architect`, it handles difficult design work
+  rather than inexpensive routine exploration. Its higher output price and Muse
+  Model License conditions make deliberate, bounded use important.
 - **Nemotron Super** targets reasoning, collaborative agents, and high-volume
   workloads. It is reserved for review because its output costs more than Nano.
 - **GPT-OSS 20B** is designed for lower-latency and specialized use cases, with
@@ -86,4 +91,5 @@ guarantee correctness.
 - [DeepSeek V4.1 Flash](https://ollama.com/library/deepseek-v4.1-flash)
 - [GPT-OSS](https://ollama.com/library/gpt-oss)
 - [GLM Flash](https://ollama.com/library/glm-5.3-flash)
+- [Muse Spark Open](https://ollama.com/library/muse-spark-open)
 - [OpenCode agents and step limits](https://opencode.ai/docs/agents)

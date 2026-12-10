@@ -18,11 +18,12 @@ ROOT = TESTS_DIR.parents[1]
 BACKUP = TESTS_DIR.parent / "opencode.json"
 GLOBAL = Path.home() / ".config" / "opencode" / "opencode.json"
 FIXTURES = TESTS_DIR / "fixtures"
-READ_AGENTS = ("explore", "general", "researcher", "reviewer", "tester")
+READ_AGENTS = ("explore", "general", "researcher", "architect", "reviewer", "tester")
 EXPECTED_AGENTS = {
     "explore": ("ollama-cloud/gemma4:31b", None, 6),
     "general": ("ollama-cloud/mimo-v2.6-flash", None, 8),
     "researcher": ("ollama-cloud/deepseek-v4.1-flash:1017", "low", 8),
+    "architect": ("ollama-cloud/muse-spark-open", "medium", 12),
     "reviewer": ("ollama-cloud/nemotron-3-super", None, 6),
     "tester": ("ollama-cloud/gpt-oss:20b", "low", 8),
     "coder": ("ollama-cloud/glm-5.3-flash", "low", 10),
@@ -56,8 +57,14 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(self.config["model"], "ollama-cloud/kimi-k3.1-pro")
         self.assertEqual(self.config["default_agent"], "build")
 
+    def test_plan_model_and_step_limit(self):
+        plan = self.agents["plan"]
+        self.assertEqual(plan["model"], "ollama-cloud/inkling-2-small#medium")
+        self.assertEqual(plan["steps"], 12)
+        self.assertEqual(plan["mode"], "primary")
+
     def test_agent_models_and_step_limits(self):
-        self.assertEqual(set(self.agents), set(EXPECTED_AGENTS))
+        self.assertEqual(set(self.agents), set(EXPECTED_AGENTS) | {"plan"})
         for name, (model, variant, steps) in EXPECTED_AGENTS.items():
             with self.subTest(agent=name):
                 agent = self.agents[name]

@@ -23,6 +23,7 @@
   "agents": {
     "plan": {
       "model": "ollama-cloud/inkling-2-small#medium",
+      "mode": "primary",
       "steps": 12
     },
     "explore": {
@@ -77,6 +78,31 @@
         { "action": "grep", "resource": "*", "effect": "allow" },
         { "action": "webfetch", "resource": "*", "effect": "allow" },
         { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "architect": {
+      "description": "Muse-powered system design, complex technical trade-offs, and implementation architecture.",
+      "mode": "subagent",
+      "model": "ollama-cloud/muse-spark-open#medium",
+      "steps": 12,
+      "system": "Act as a read-only software architect for the delegated complex design question. Inspect relevant code and documentation, evaluate trade-offs, and produce an actionable architecture or implementation plan. Distinguish facts, assumptions, and recommendations. Do not modify files or run arbitrary shell commands; use only the permitted Git read commands when needed. Avoid unnecessary research or repeated exploration. Stop when the design is sufficiently supported; if blocked, report the limitation and stop.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "read", "resource": "*.env.example", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "git diff", "effect": "allow" },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "git status", "effect": "allow" },
+        { "action": "shell", "resource": "git status *", "effect": "allow" },
+        { "action": "shell", "resource": "git show", "effect": "allow" },
+        { "action": "shell", "resource": "git show *", "effect": "allow" },
         { "action": "subagent", "resource": "*", "effect": "deny" }
       ]
     },

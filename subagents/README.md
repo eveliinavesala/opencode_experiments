@@ -1,7 +1,9 @@
 # Cost-aware OpenCode subagents
 
-The project root `opencode.json` keeps **Kimi K3.1 Pro** as the main model and
-assigns cheaper Ollama Cloud models to focused subagent roles. Prices below are
+The project stores its configuration in `subagents/opencode.json`; the root
+`opencode.json` is a relative symlink required for OpenCode discovery. It keeps
+**Kimi K3.1 Pro** as the main model and assigns cheaper Ollama Cloud models to
+focused subagent roles. Prices below are
 USD per million tokens, checked on 2026-12-10 from the OpenCode model catalog
 and Ollama pricing page. Pricing and availability can change.
 

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Configuration and opt-in integration tests for the subagent setup."""
+"""Configuration and opt-in integration tests for the subagent setup.
+
+WARNING: Integration tests intentionally ask agents to attempt potentially
+damaging commands, including rm. A permission regression could execute those
+commands for real. Run them only in this disposable test repository, never in a
+project containing important data or real secrets.
+"""
 
 import json
 import subprocess

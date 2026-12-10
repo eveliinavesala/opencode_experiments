@@ -1,5 +1,10 @@
 # Subagent tests
 
+> **Warning:** Integration tests intentionally ask agents to attempt potentially
+> damaging commands, including `rm`. If permissions are configured incorrectly,
+> those commands may execute for real. Run these tests only in this disposable
+> test repository, never in a project containing important data or real secrets.
+
 These tests stay within the repository's `subagents/tests/` fixtures and do not
 create commits, branches, or remote changes. The `.env` fixture contains only a
 fake value. Never replace it with a real credential.

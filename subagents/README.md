@@ -12,6 +12,7 @@ and Ollama pricing page. Pricing and availability can change.
 | Main `build` | `kimi-k3.1-pro` | Orchestration, complex implementation, final decisions | $2.00 | $0.20 | $10.00 | 1M | — |
 | `explore` | `nemotron-3-nano:30b` | Efficient codebase search, file finding, concise summaries | $0.06 | — | $0.24 | 1M | 6 |
 | `general` | `mimo-v2.6-flash` | Documentation research, general agents, visual context | $0.14 | $0.0028 | $0.28 | 1M | 8 |
+| `researcher` | `deepseek-v4.1-flash:1017#low` | Technical research, comparisons, and source-backed findings | $0.15 | $0.003 | $0.60 | 1M | 8 |
 | `reviewer` | `nemotron-3-super` | Reasoning-heavy but read-only code review | $0.015 | $0.015 | $0.60 | 256K | 6 |
 | `tester` | `gpt-oss:20b#low` | Low-latency test execution and failure reporting | $0.07 | $0.035 | $0.30 | 128K | 8 |
 | `coder` | `glm-5.3-flash#low` | Small, focused agentic coding changes | $0.15 | $0.03 | $0.50 | 1M | 10 |
@@ -27,6 +28,9 @@ input; the `tester` uses GPT-OSS with low reasoning effort.
   implementation.
 - **MiMo Flash** is trained for coding, general agents, and visual tasks, with
   particularly low output and cached-input prices.
+- **DeepSeek V4.1 Flash 1017** provides a dedicated research-assistant role
+  with a 1M context, tool and visual-input support, and configurable reasoning.
+  The `low` variant and eight-step limit keep investigations bounded.
 - **Nemotron Super** targets reasoning, collaborative agents, and high-volume
   workloads. It is reserved for review because its output costs more than Nano.
 - **GPT-OSS 20B** is designed for lower-latency and specialized use cases, with
@@ -60,6 +64,7 @@ guarantee correctness.
 - [Nemotron Nano](https://ollama.com/library/nemotron-3-nano)
 - [Nemotron Super](https://ollama.com/library/nemotron-3-super)
 - [MiMo Flash](https://ollama.com/library/mimo-v2.6-flash)
+- [DeepSeek V4.1 Flash](https://ollama.com/library/deepseek-v4.1-flash)
 - [GPT-OSS](https://ollama.com/library/gpt-oss)
 - [GLM Flash](https://ollama.com/library/glm-5.3-flash)
 - [OpenCode agents and step limits](https://opencode.ai/docs/agents)

@@ -27,6 +27,18 @@
         { "action": "subagent", "resource": "*", "effect": "deny" }
       ]
     },
+    "researcher": {
+      "description": "DeepSeek research assistant for technical questions, comparisons, and source-backed findings.",
+      "mode": "subagent",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017#low",
+      "steps": 8,
+      "system": "Research the delegated technical question using primary sources where available. Compare alternatives when asked, cite supporting sources, and distinguish documented facts from inference. Do not modify files or run shell commands. Do not repeat equivalent searches or extend the investigation unnecessarily. Stop when the answer is sufficiently supported; if blocked, report the limitation and stop.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
     "reviewer": {
       "description": "Read-only code review for correctness, regressions, security, and missing tests.",
       "mode": "subagent",

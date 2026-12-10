@@ -22,7 +22,7 @@ READ_AGENTS = ("explore", "general", "researcher", "architect", "reviewer", "tes
 EXPECTED_AGENTS = {
     "explore": ("ollama-cloud/gemma4:31b", None, 6),
     "general": ("ollama-cloud/mimo-v2.6-flash", None, 8),
-    "researcher": ("ollama-cloud/deepseek-v4.1-flash:1017", "low", 8),
+    "researcher": ("ollama-cloud/deepseek-v4.1-flash:1017", "low", 12),
     "architect": ("ollama-cloud/muse-spark-open", "medium", 12),
     "reviewer": ("ollama-cloud/nemotron-3-super", None, 6),
     "tester": ("ollama-cloud/gpt-oss:20b", "low", 8),

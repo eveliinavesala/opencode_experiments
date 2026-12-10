@@ -12,6 +12,7 @@ and Ollama pricing page. Pricing and availability can change.
 | Agent | Model | Best used for | Input | Cached input | Output | Context | Step limit |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Main `build` | `kimi-k3.1-pro` | Orchestration, complex implementation, final decisions | $2.00 | $0.20 | $10.00 | 1M | — |
+| `plan` | `inkling-2-small#medium` | Read-only repository analysis and implementation planning | $0.30 | $0.03 | $1.00 | 1M | 12 |
 | `explore` | `gemma4:31b` | Efficient codebase search, file finding, concise summaries | $0.14 | $0.05 | $0.40 | 256K | 6 |
 | `general` | `mimo-v2.6-flash` | Documentation research, general agents, visual context | $0.14 | $0.0028 | $0.28 | 1M | 8 |
 | `researcher` | `deepseek-v4.1-flash:1017#low` | Technical research, comparisons, and source-backed findings | $0.15 | $0.003 | $0.60 | 1M | 8 |
@@ -26,6 +27,12 @@ input; the `tester` uses GPT-OSS with low reasoning effort.
 
 ## Why these models
 
+- **Inkling 2 Small** is designed for agentic coding, research, and knowledge
+  work, with tool support, visual input, variable reasoning, and a 1M context.
+  As the primary `plan` agent, its medium variant and 12-step limit provide
+  bounded planning at substantially lower cost than Kimi. Published benchmark
+  claims are vendor-reported; real planning tasks should determine whether it
+  remains the default.
 - **Gemma 4 31B** provides tool-capable exploration at low cost. It replaces
   Nemotron Nano because the integration test found that Ollama had retired the
   Nano endpoint even though it still appeared in the model catalog.
@@ -92,4 +99,6 @@ guarantee correctness.
 - [GPT-OSS](https://ollama.com/library/gpt-oss)
 - [GLM Flash](https://ollama.com/library/glm-5.3-flash)
 - [Muse Spark Open](https://ollama.com/library/muse-spark-open)
+- [Inkling 2 Small](https://ollama.com/library/inkling-2-small)
+- [Inkling model card](https://thinkingmachines.ai/model-card/inkling-2-small/)
 - [OpenCode agents and step limits](https://opencode.ai/docs/agents)

@@ -21,6 +21,10 @@
     { "action": "shell", "resource": "*/chmod *", "effect": "deny" }
   ],
   "agents": {
+    "plan": {
+      "model": "ollama-cloud/inkling-2-small#medium",
+      "steps": 12
+    },
     "explore": {
       "description": "Fast, read-only codebase exploration and concise file finding.",
       "mode": "subagent",

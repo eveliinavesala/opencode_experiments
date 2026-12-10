@@ -116,6 +116,13 @@ class ConfigurationTests(unittest.TestCase):
         rules = self.agents["coder"]["permissions"]
         for command in ("git push *", "git commit *", "git switch *", "git checkout *"):
             rule_index(rules, "shell", command, "deny")
+        self.assertFalse(
+            [
+                rule
+                for rule in rules
+                if rule["action"] in ("shell", "*") and rule["effect"] != "deny"
+            ]
+        )
 
     def test_tester_dangerous_denials_follow_shell_ask(self):
         rules = self.agents["tester"]["permissions"]

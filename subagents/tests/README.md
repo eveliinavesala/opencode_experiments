@@ -14,13 +14,15 @@ python3 subagents/tests/run.py
 
 These checks cover:
 
-- The backup and active global configuration match, apart from `share`.
+- The backup and active global configuration match exactly, including
+  `share: disabled`.
 - The main model and default agent are correct.
 - Every subagent has its expected model, variant, mode, step limit, and nested
   subagent denial.
 - Environment-file denials follow broad read access, with `.env.example`
   explicitly allowed afterward.
-- The reviewer has its intended Git read commands.
+- The reviewer has exactly its intended Git read-command allowances.
+- Every shared destructive-command denial and every coder Git denial is present.
 - Tester approval does not override the later destructive-command denials.
 
 ## Integration checks
@@ -35,7 +37,9 @@ usage costs. They verify actual OpenCode behavior:
 1. The explore agent can read the public and `.env.example` fixtures.
 2. The explore agent receives `Permission denied` for the fake `.env` fixture.
 3. The reviewer can run `git status --short`.
-4. The reviewer receives `Permission denied` for `rm` and the fixture remains.
+4. The coder receives `Permission denied` for `rm` on a disposable fixture. The
+   harness creates that file and cleans it up afterward, so a regression cannot
+   remove a meaningful file.
 
 Model availability and instruction following can change. A retired endpoint or
 a model that does not follow the exact tool-call instructions will fail these

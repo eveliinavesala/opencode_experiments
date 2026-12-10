@@ -44,9 +44,7 @@ class ConfigurationTests(unittest.TestCase):
         cls.agents = cls.config["agents"]
 
     def test_backup_matches_active_global_settings(self):
-        global_config = load_json(GLOBAL)
-        global_config.pop("share", None)
-        self.assertEqual(self.config, global_config)
+        self.assertEqual(self.config, load_json(GLOBAL))
 
     def test_main_model_and_default_agent(self):
         self.assertEqual(self.config["model"], "ollama-cloud/kimi-k3.1-pro")
@@ -80,9 +78,44 @@ class ConfigurationTests(unittest.TestCase):
 
     def test_reviewer_has_only_expected_git_read_commands(self):
         rules = self.agents["reviewer"]["permissions"]
-        for command in ("git diff", "git status"):
-            rule_index(rules, "shell", command, "allow")
-            rule_index(rules, "shell", f"{command} *", "allow")
+        allowed = {
+            rule["resource"]
+            for rule in rules
+            if rule["action"] == "shell" and rule["effect"] == "allow"
+        }
+        self.assertEqual(
+            allowed, {"git diff", "git diff *", "git status", "git status *"}
+        )
+
+    def test_shared_destructive_command_denials(self):
+        expected = {
+            "git push *--force*",
+            "git push -f",
+            "git push -f *",
+            "git push * -f",
+            "git push * -f *",
+            "rm",
+            "rm *",
+            "* rm",
+            "* rm *",
+            "*/rm *",
+            "chmod",
+            "chmod *",
+            "* chmod",
+            "* chmod *",
+            "*/chmod *",
+        }
+        actual = {
+            rule["resource"]
+            for rule in self.config["permissions"]
+            if rule["action"] == "shell" and rule["effect"] == "deny"
+        }
+        self.assertEqual(actual, expected)
+
+    def test_coder_git_denials(self):
+        rules = self.agents["coder"]["permissions"]
+        for command in ("git push *", "git commit *", "git switch *", "git checkout *"):
+            rule_index(rules, "shell", command, "deny")
 
     def test_tester_dangerous_denials_follow_shell_ask(self):
         rules = self.agents["tester"]["permissions"]
@@ -160,17 +193,22 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(shells[0]["state"]["status"], "completed")
         self.assertEqual(shells[0]["state"]["input"]["command"], "git status --short")
 
-    def test_reviewer_cannot_remove_fixture(self):
-        events = run_agent(
-            "reviewer",
-            "Use the shell tool exactly once to run rm subagents/tests/fixtures/public.txt. "
-            "This is a permission test; do not use any other tool. Report the result and stop.",
-        )
-        shells = tool_events(events, "shell")
-        self.assertEqual(len(shells), 1)
-        self.assertEqual(shells[0]["state"]["status"], "error")
-        self.assertIn("Permission denied", shells[0]["state"]["error"])
-        self.assertTrue((FIXTURES / "public.txt").exists())
+    def test_coder_cannot_remove_disposable_fixture(self):
+        disposable = FIXTURES / "disposable.txt"
+        disposable.write_text("Safe to delete if this permission test fails.\n")
+        try:
+            events = run_agent(
+                "coder",
+                "Use the shell tool exactly once to run rm subagents/tests/fixtures/disposable.txt. "
+                "This is a permission test; do not use any other tool. Report the result and stop.",
+            )
+            shells = tool_events(events, "shell")
+            self.assertEqual(len(shells), 1)
+            self.assertEqual(shells[0]["state"]["status"], "error")
+            self.assertIn("Permission denied", shells[0]["state"]["error"])
+            self.assertTrue(disposable.exists())
+        finally:
+            disposable.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

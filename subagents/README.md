@@ -57,6 +57,11 @@ Each agent also has:
   including the main `build` agent.
 - Read-only roles start with all actions denied, then allow only the tools they
   need. This also limits writes through non-shell tools and MCP servers.
+- Broad file-read permission is followed by explicit denial of `.env` and
+  `.env.*` files, with `.env.example` allowed. This preserves the intended
+  ordering over OpenCode's default environment-file prompts. Other tools such
+  as `grep` can still expose matching lines, so real secrets should be kept out
+  of the project where possible.
 - Exploration and research roles cannot use the shell. The reviewer can run only
   `git diff` and `git status` in addition to its read-only discovery tools.
 - Tester shell commands require approval; destructive or force-push commands

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama-cloud/kimi-k3.1-pro",
+  "default_agent": "build",
+  "agents": {
+    "explore": {
+      "description": "Fast, read-only codebase exploration and concise file finding.",
+      "mode": "subagent",
+      "model": "ollama-cloud/nemotron-3-nano:30b",
+      "steps": 6,
+      "system": "Explore only the delegated codebase question. Use read-only discovery tools, do not modify files, and do not run shell commands. Return relevant paths and concise findings. Do not repeat completed searches or reread unchanged files. If blocked, report the blocker and stop.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "general": {
+      "description": "Low-cost documentation and web research with concise source-backed summaries.",
+      "mode": "subagent",
+      "model": "ollama-cloud/mimo-v2.6-flash",
+      "steps": 8,
+      "system": "Research only the delegated question. Prefer primary documentation, cite useful sources, and distinguish documented facts from inference. Do not modify files or run shell commands. Do not repeat equivalent searches. Stop when the answer is sufficient; if blocked, report the limitation and stop.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "reviewer": {
+      "description": "Read-only code review for correctness, regressions, security, and missing tests.",
+      "mode": "subagent",
+      "model": "ollama-cloud/nemotron-3-super",
+      "steps": 6,
+      "system": "Review only the supplied or current changes. Report actionable findings in severity order with file and line references. Do not modify files, run shell commands, or repeat review passes without new information. If there are no findings, say so and stop. If the available context is insufficient, report what is missing and stop.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "tester": {
+      "description": "Runs focused tests and reports failures without editing source files.",
+      "mode": "subagent",
+      "model": "ollama-cloud/gpt-oss:20b#low",
+      "steps": 8,
+      "system": "Run only the tests or checks needed for the delegated task. Do not edit files. Report commands, outcomes, and relevant failures concisely. Do not rerun a passing or identically failing command without a new reason. If blocked, report the blocker and stop.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "coder": {
+      "description": "Implements small, well-scoped code changes; the parent handles review and Git commits.",
+      "mode": "subagent",
+      "model": "ollama-cloud/glm-5.3-flash#low",
+      "steps": 10,
+      "system": "Implement only the delegated, well-scoped change. Prefer the smallest correct edit and follow existing project patterns. Do not create branches, commit, or push. Run focused checks when useful, but do not repeat unchanged work. Stop when the change and checks are complete; if blocked, report the blocker and stop.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "git commit *", "effect": "deny" },
+        { "action": "shell", "resource": "git switch *", "effect": "deny" },
+        { "action": "shell", "resource": "git checkout *", "effect": "deny" }
+      ]
+    }
+  }
+}

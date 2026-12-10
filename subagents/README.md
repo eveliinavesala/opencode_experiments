@@ -50,16 +50,21 @@ Each agent also has:
 - An explicit stop condition and instructions not to repeat unchanged work.
 - Permission to report a blocker and stop instead of retrying indefinitely.
 - No permission to launch nested subagents.
-- Every subagent denies force-push commands, file/directory removal through
-  `rm`, and permission changes through `chmod`.
-- The main `build` agent also denies `rm` commands.
-- Narrow role permissions: exploration, research, and review cannot edit or use
-  the shell; the tester cannot edit; the coder cannot perform Git branch,
-  commit, or push operations.
+- Shared top-level rules deny force-push commands, file/directory removal
+  through `rm`, and permission changes through `chmod` for every agent,
+  including the main `build` agent.
+- Read-only roles start with all actions denied, then allow only the tools they
+  need. This also limits writes through non-shell tools and MCP servers.
+- Exploration and research roles cannot use the shell. The reviewer can run only
+  `git diff` and `git status` in addition to its read-only discovery tools.
+- Tester shell commands require approval; destructive or force-push commands
+  remain explicitly denied after the broad approval rule.
+- The coder cannot perform Git branch, commit, or push operations.
 
 OpenCode matches shell permissions against raw command text. These rules are
-workflow guardrails, not a security boundary; a policy-enforced sandbox such as
-OpenShell is needed for stronger isolation.
+workflow guardrails, not a security boundary; commands such as `find . -delete`
+illustrate why a policy-enforced sandbox such as OpenShell is needed for
+stronger isolation.
 
 The parent remains responsible for choosing the correct role, reviewing output,
 and making Git commits. A step limit contains cost and looping but cannot

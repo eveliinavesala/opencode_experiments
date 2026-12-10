@@ -23,7 +23,7 @@
     "explore": {
       "description": "Fast, read-only codebase exploration and concise file finding.",
       "mode": "subagent",
-      "model": "ollama-cloud/nemotron-3-nano:30b",
+      "model": "ollama-cloud/gemma4:31b",
       "steps": 6,
       "system": "Explore only the delegated codebase question. Use read-only discovery tools, do not modify files, and do not run shell commands. Return relevant paths and concise findings. Do not repeat completed searches or reread unchanged files. If blocked, report the blocker and stop.",
       "permissions": [

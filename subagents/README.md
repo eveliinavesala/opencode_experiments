@@ -12,7 +12,7 @@ and Ollama pricing page. Pricing and availability can change.
 | Agent | Model | Best used for | Input | Cached input | Output | Context | Step limit |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Main `build` | `kimi-k3.1-pro` | Orchestration, complex implementation, final decisions | $2.00 | $0.20 | $10.00 | 1M | — |
-| `explore` | `nemotron-3-nano:30b` | Efficient codebase search, file finding, concise summaries | $0.06 | — | $0.24 | 1M | 6 |
+| `explore` | `gemma4:31b` | Efficient codebase search, file finding, concise summaries | $0.14 | $0.05 | $0.40 | 256K | 6 |
 | `general` | `mimo-v2.6-flash` | Documentation research, general agents, visual context | $0.14 | $0.0028 | $0.28 | 1M | 8 |
 | `researcher` | `deepseek-v4.1-flash:1017#low` | Technical research, comparisons, and source-backed findings | $0.15 | $0.003 | $0.60 | 1M | 8 |
 | `reviewer` | `nemotron-3-super` | Reasoning-heavy but read-only code review | $0.015 | $0.015 | $0.60 | 256K | 6 |
@@ -20,14 +20,14 @@ and Ollama pricing page. Pricing and availability can change.
 | `coder` | `glm-5.3-flash#low` | Small, focused agentic coding changes | $0.15 | $0.03 | $0.50 | 1M | 10 |
 
 All selected models advertise tool support in the current OpenCode catalog.
-Nemotron Nano and Super are text-only. MiMo Flash and GLM Flash support visual
+Nemotron Super is text-only. Gemma, MiMo Flash, and GLM Flash support visual
 input; the `tester` uses GPT-OSS with low reasoning effort.
 
 ## Why these models
 
-- **Nemotron Nano** is designed for efficient agentic reasoning and has a large
-  context, making it suitable for bounded exploration rather than open-ended
-  implementation.
+- **Gemma 4 31B** provides tool-capable exploration at low cost. It replaces
+  Nemotron Nano because the integration test found that Ollama had retired the
+  Nano endpoint even though it still appeared in the model catalog.
 - **MiMo Flash** is trained for coding, general agents, and visual tasks, with
   particularly low output and cached-input prices.
 - **DeepSeek V4.1 Flash 1017** provides a dedicated research-assistant role
@@ -80,7 +80,7 @@ guarantee correctness.
 ## Sources
 
 - [Ollama pricing](https://ollama.com/pricing)
-- [Nemotron Nano](https://ollama.com/library/nemotron-3-nano)
+- [Gemma 4](https://ollama.com/library/gemma4)
 - [Nemotron Super](https://ollama.com/library/nemotron-3-super)
 - [MiMo Flash](https://ollama.com/library/mimo-v2.6-flash)
 - [DeepSeek V4.1 Flash](https://ollama.com/library/deepseek-v4.1-flash)

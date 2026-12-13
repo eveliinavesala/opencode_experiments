@@ -33,9 +33,7 @@ input; the `tester` uses GPT-OSS with low reasoning effort.
   bounded planning at substantially lower cost than Kimi. Published benchmark
   claims are vendor-reported; real planning tasks should determine whether it
   remains the default.
-- **Gemma 4 31B** provides tool-capable exploration at low cost. It replaces
-  Nemotron Nano because the integration test found that Ollama had retired the
-  Nano endpoint even though it still appeared in the model catalog.
+- **Gemma 4 31B** provides tool-capable exploration at low cost.
 - **MiMo Flash** is trained for coding, general agents, and visual tasks, with
   particularly low output and cached-input prices.
 - **DeepSeek V4.1 Flash 1017** provides a dedicated research-assistant role
@@ -47,7 +45,7 @@ input; the `tester` uses GPT-OSS with low reasoning effort.
   rather than inexpensive routine exploration. Its higher output price and Muse
   Model License conditions make deliberate, bounded use important.
 - **Nemotron Super** targets reasoning, collaborative agents, and high-volume
-  workloads. It is reserved for review because its output costs more than Nano.
+  workloads.
 - **GPT-OSS 20B** is designed for lower-latency and specialized use cases, with
   configurable reasoning effort suitable for focused test runs.
 - **GLM Flash** is designed for sustained agentic coding and visual coding at a
